@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1318">
+<title>Para Cristi · Una noche de Iguana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1318;--accent:52,211,153;--warm:251,191,36;--ink:#fefce8;--muted:#b7c6c1;--line:rgba(220,255,238,.13);--serif:'Fraunces',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--progress:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 78% 22%,rgba(var(--accent),.13),transparent 48%),radial-gradient(ellipse at 12% 70%,rgba(var(--warm),.07),transparent 45%),#0d1318;pointer-events:none}
+button,a{font:inherit;touch-action:manipulation}
+button{color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #fbbf24;outline-offset:5px}
+button{border:0}
+a{color:inherit}
+#sparks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.top{position:sticky;top:0;z-index:10;background:rgba(13,19,24,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.brand-icon{width:32px;height:32px;border:1px solid rgba(52,211,153,.4);border-radius:50%;display:grid;place-items:center;background:rgba(52,211,153,.09)}
+.brand-icon svg{width:22px}
+.navlinks{display:flex;gap:5px;align-items:center}
+.navlinks a{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid transparent;color:var(--muted);text-decoration:none;font-size:12px;transition:background .2s,color .2s}
+.navlinks a[aria-current="step"]{background:rgba(var(--accent),.17);border-color:rgba(var(--accent),.55);color:var(--ink)}
+.sound-control{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 13px;border-radius:24px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.08);color:#f8e9b4;font-size:12px;font-weight:600;white-space:nowrap}
+.sound-control svg{width:19px;height:19px;flex:none}
+.sound-control .sound-waves,.sound-control .sound-cross{display:none}
+.sound-control[aria-pressed="true"] .sound-waves,.sound-control[aria-pressed="false"] .sound-cross{display:inline}
+.sound-control[aria-pressed="true"]{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14)}
+.audio-status{position:absolute;right:12px;top:100%;max-width:270px;padding:8px 12px;border-radius:12px;background:#242b2c;color:#f8e9b4;font-size:12px;box-shadow:0 6px 20px #0005}
+.track{height:2px;background:rgba(255,255,255,.05)}
+.track i{display:block;width:calc(var(--progress)*100%);height:100%;background:rgb(var(--accent))}
+main{max-width:1200px;margin:auto;padding:0 20px}
+.hero{min-height:calc(100vh - 60px);min-height:calc(100dvh - 60px);display:grid;align-content:center;gap:22px;padding:32px 0 42px}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.2em;font-weight:700;color:#a7e9cb;display:flex;align-items:center;gap:9px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500}
+h1{font-size:clamp(3.5rem,13vw,7.7rem);line-height:.91;letter-spacing:-.065em;margin:17px 0 18px}
+h1 em{font-weight:400;color:#a7f3d0}
+.lead{font-size:clamp(15px,2vw,19px);line-height:1.75;color:var(--muted);max-width:520px}
+.signature{color:#f8e9b4;font-weight:600}
+.cta{display:inline-flex;justify-content:center;align-items:center;gap:14px;min-height:52px;padding:0 23px;border-radius:100px;background:#a7f3d0;color:#102a22;font-weight:700;font-size:14px;box-shadow:0 5px 30px rgba(52,211,153,.13);text-decoration:none;transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-2px);background:#ccfce6}
+.hero .cta{margin-top:23px}
+.compass{position:relative;min-height:250px;border:1px solid var(--line);border-radius:30px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,rgba(52,211,153,.13),transparent 55%),linear-gradient(150deg,rgba(29,55,44,.6),rgba(14,23,28,.7));display:grid;place-items:center}
+.compass{box-shadow:inset 0 0 65px rgba(251,191,36,.045),0 0 60px rgba(52,211,153,.035)}
+.hero .eyebrow{color:#f5d99b}
+.chapter .section-kicker{letter-spacing:.23em}
+.letter{box-shadow:0 0 55px rgba(251,191,36,.055)}
+.compass::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(13,19,24,.5),transparent 35%)}
+.compass-art{width:min(75%,360px);height:auto;display:block;filter:drop-shadow(0 0 18px rgba(52,211,153,.14))}
+.maplabel{position:absolute;top:14px;left:16px;font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#b5d8c4;z-index:1}
+.route{position:absolute;bottom:15px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:1;font-size:11px;color:#d7e7dc}
+.route b{font-weight:600}
+.route .line{height:1px;flex:1;background:linear-gradient(90deg,#fbbf24,#34d399);opacity:.65;position:relative}
+.route .line::after{content:"›";position:absolute;right:0;top:-10px;color:#a7f3d0;font-size:17px}
+.chapter{padding:64px 0;scroll-margin-top:64px;border-top:1px solid var(--line)}
+.section-kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:rgb(var(--accent));margin-bottom:12px}
+h2{font-size:clamp(2.25rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.045em}
+.intro{color:var(--muted);line-height:1.75;max-width:600px;margin:14px 0 25px;font-size:15px}
+.glass{border:1px solid var(--line);border-radius:25px;background:linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.018));box-shadow:0 12px 40px rgba(0,0,0,.12)}
+.candies{display:grid;gap:12px}
+.candy{width:100%;text-align:left;padding:14px;display:grid;grid-template-columns:76px 1fr 22px;align-items:center;gap:13px;border:1px solid var(--line);border-radius:21px;background:linear-gradient(140deg,rgba(251,191,36,.075),rgba(255,255,255,.025));transition:border-color .2s,background .2s}
+.candy:hover,.candy[aria-expanded="true"]{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.09)}
+.candy svg{width:76px;height:65px}
+.candy strong{display:block;font-family:var(--serif);font-size:22px;font-weight:500}
+.candy small{color:var(--muted);font-size:11px}
+.plus{font-size:21px;color:#fbbf24;text-align:center}
+.note{grid-column:1/-1;font-size:14px;line-height:1.65;color:#f8e9b4;padding:0 4px 4px}
+.note[hidden]{display:none}
+.parchment{position:relative;overflow:hidden;min-height:260px;padding:28px 24px;border:1px solid rgba(251,191,36,.3);background:radial-gradient(ellipse at 25% 10%,rgba(251,191,36,.12),transparent 60%),#20231c;border-radius:25px;touch-action:pan-y}
+.parchment::before{content:"";position:absolute;inset:9px;border:1px solid rgba(251,191,36,.22);border-radius:18px;pointer-events:none}
+.parchment::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 115px at var(--x,50%) var(--y,50%),transparent 5%,rgba(14,18,16,.62) 100%);transition:opacity .3s;opacity:1}
+.parchment.lit::after{opacity:0}
+.parchment .memory{mask-image:radial-gradient(circle 150px at var(--x,50%) var(--y,50%),#000 25%,rgba(0,0,0,.48) 75%,rgba(0,0,0,.18) 100%);transition:opacity .3s}
+.parchment.lit .memory,.parchment:focus-within .memory{mask-image:none}
+.parchment-content{position:relative;z-index:1;max-width:650px;margin:auto}
+.parchment svg{width:64px;height:58px;display:block;margin-bottom:13px;color:#fbbf24}
+.parchment h3{font-size:30px;color:#f8e9b4;margin-bottom:10px}
+.parchment p{line-height:1.75;color:#f6e9c5;font-size:15px}
+.reveal{margin-top:15px;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);border-radius:30px;padding:10px 16px;min-height:44px;font-size:12px;color:#f8e9b4}
+.stream{padding:18px;position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(129,140,248,.12),rgba(255,255,255,.025))}
+.screen{height:170px;border-radius:16px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 64% 27%,#6565a0 0%,#30365e 28%,#171c36 66%,#111827 100%);transition:filter .5s;display:grid;place-items:center}
+.screen svg{width:100%;height:100%;position:absolute;inset:0}
+.live{position:absolute;top:12px;left:12px;font-size:10px;letter-spacing:.1em;background:rgba(13,19,24,.65);padding:6px 9px;border-radius:20px;color:#e0e7ff}
+.stream h3{font-size:24px;margin-top:17px}
+.stream p{color:var(--muted);line-height:1.7;margin-top:8px;font-size:14px}
+.switchrow{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.switch{width:52px;height:44px;background:transparent;display:grid;place-items:center;flex-shrink:0}
+.switch i{width:48px;height:26px;border-radius:18px;background:#40475a;border:1px solid #636b84;position:relative;transition:background .3s}
+.switch i::after{content:"";width:18px;height:18px;border-radius:50%;background:#e0e7ff;position:absolute;left:3px;top:3px;transition:transform .3s}
+.switch[aria-checked="true"] i{background:#555fa0}
+.switch[aria-checked="true"] i::after{transform:translateX(22px)}
+.stream.quiet .screen{filter:brightness(.65) saturate(.7)}
+.stream.quiet .live{color:#c2c4d8}
+.letter{padding:22px;text-align:center}
+.seal{width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#9de6bc,#348363 65%,#245b47);border:1px solid #91cca6;box-shadow:0 5px 18px #0005;display:grid;place-items:center;margin:4px auto 12px}
+.seal svg{width:45px}
+.letter h3{font-size:28px}
+.letter .reveal{border-color:rgba(var(--accent),.4);background:rgba(var(--accent),.1);color:var(--ink)}
+.wish{max-width:620px;margin:18px auto 0;line-height:1.8;color:var(--muted)}
+.copy{margin-top:18px;background:rgba(var(--accent),.14);border:1px solid rgba(var(--accent),.45);padding:11px 20px;border-radius:25px;min-height:44px}
+.status{font-size:12px;color:#a7f3d0;min-height:20px;margin-top:8px}
+footer{padding:25px 0 36px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;gap:12px}
+footer a{text-decoration:none}
+[hidden]{display:none!important}
+@media(min-width:740px){
+.nav{padding:13px 36px}.navlinks{gap:9px}.navlinks a{width:auto;padding:0 12px;border-radius:20px}.navlinks a span{display:inline}
+main{padding:0 36px}.hero{grid-template-columns:1.1fr .9fr;align-items:center;align-content:center;gap:36px;padding:54px 0 70px}
+.compass{min-height:390px;aspect-ratio:1/1}.chapter{padding:86px 0}.candies{grid-template-columns:repeat(3,1fr);align-items:start}
+.candy{display:flex;flex-wrap:wrap;justify-content:center;text-align:center;padding:20px;gap:8px;position:relative}
+.candy svg{width:100%;height:100px}.candy .plus{position:absolute;right:15px;top:10px}.candy .note{width:100%}
+.parchment{padding:42px;min-height:300px}.stream{padding:26px}.screen{height:240px}.letter{padding:34px}
+}
+@media(max-width:739px){
+.nav{display:grid;grid-template-columns:1fr auto;gap:5px 10px;padding:8px 16px}
+.navlinks{grid-row:2;grid-column:1/-1;justify-content:space-between}
+.navlinks a{width:44px;height:34px}
+.navlinks span{display:none}
+html{scroll-padding-top:105px}
+}
+@media(min-width:740px){.nav{gap:16px}.sound-control{flex:none}}
+@media(min-width:740px) and (max-width:980px){.navlinks a span{display:none}.navlinks a{width:38px;padding:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<header class="top">
+<nav class="nav" aria-label="Capítulos de la noche">
+<a class="brand" href="#inicio" aria-label="Iguana, volver a la portada">
+<span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 42" fill="none"><path d="M5 30 Q14 36 23 25 L30 15 42 14 49 8 58 13 60 20 52 23 44 24 34 30 21 32 Q12 41 5 30Z" fill="#72c79b"/><path d="M28 18l3-7 3 5 4-8 3 6 4-6 3 3M31 27l-4 9 8 1M45 23l-3 8 8 2" stroke="#b8efd0" stroke-width="2" stroke-linecap="round"/><circle cx="53" cy="15" r="1.7" fill="#10231b"/></svg></span>Iguana
+</a>
+<div class="navlinks">
+<a href="#cap1" aria-label="I. Risas y dulces" title="Risas y dulces">I<span> · Risas y dulces</span></a>
+<a href="#cap2" aria-label="II. Modo elfos" title="Modo elfos">II<span> · Modo elfos</span></a>
+<a href="#cap3" aria-label="III. Stream en sleep call" title="Stream en sleep call">III<span> · Stream en sleep call</span></a>
+<a href="#cap4" aria-label="IV. Año Nuevo" title="Año Nuevo">IV<span> · Año Nuevo</span></a>
+</div>
+<button class="sound-control" id="soundToggle" type="button" aria-pressed="false" aria-label="Activar música">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M4 9v6h4l5 4V5L8 9Z"/>
+<g class="sound-waves"><path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/></g>
+<g class="sound-cross"><path d="m17 9 5 6m0-6-5 6"/></g>
+</svg>
+<span id="soundLabel">Música apagada</span>
+</button>
+</nav>
+<div class="track" aria-hidden="true"><i></i></div>
+<div class="audio-status" id="audioStatus" role="status" hidden></div>
+</header>
+<audio id="nightMusic" src="musica/Koji%20KONDO_%20Zelda%27s%20Lullaby%20%28Ocarina%20of%20Time%29%20%5B%2B%20strings%5D%20%5Blt1D0irgp0g%5D.mp3" preload="none" loop></audio>
+<main>
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+<div>
+<div class="eyebrow">Brújula de noche</div>
+<h1 id="hero-title">Hola,<br><em>Cristi.</em></h1>
+<p class="lead"><span class="signature">Para Cristi · De parte de Iguana</span><br>Una pequeña luz entre Colombia y Perú, para recordar lo bonito que se siente compartir la noche contigo.</p>
+<a class="cta" id="start" href="#cap1">Empezar el recorrido <span aria-hidden="true">↘</span></a>
+</div>
+<div class="compass">
+<span class="maplabel">Brújula de noche</span>
+<svg class="compass-art" viewBox="0 0 360 360" role="img" aria-label="Brújula nocturna con una iguana verde de perfil">
+<defs>
+<radialGradient id="dial"><stop stop-color="#28543f" stop-opacity=".8"/><stop offset="1" stop-color="#142720" stop-opacity=".2"/></radialGradient>
+<linearGradient id="lizard" x2="0.9" y2="1"><stop stop-color="#a7f3d0"/><stop offset="1" stop-color="#42946d"/></linearGradient>
+<pattern id="scales" width="9" height="7" patternUnits="userSpaceOnUse"><path d="M0 0L4.5 5 9 0" fill="none" stroke="#205d43" stroke-opacity=".42" stroke-width="1"/></pattern>
+</defs>
+<g fill="#37664c" opacity=".65"><path d="M12 272l20-39h-9l17-33h-8l17-38 17 38h-8l17 33h-9l19 39Z"/><path d="M272 284l18-35h-8l15-29h-7l16-34 16 34h-7l15 29h-8l18 35Z"/></g>
+<circle cx="180" cy="180" r="147" fill="url(#dial)" stroke="#79b996" stroke-opacity=".36"/>
+<circle cx="180" cy="180" r="133" fill="none" stroke="#a7f3d0" stroke-opacity=".48" stroke-width="5" stroke-dasharray="1 10.6"/>
+<circle cx="180" cy="180" r="120" fill="none" stroke="#a7f3d0" stroke-opacity=".2"/>
+<path d="M180 43V317M43 180H317M83 83L277 277M83 277L277 83" stroke="#a7f3d0" stroke-opacity=".12"/>
+<path d="M180 53L191 151 180 170 169 151Z" fill="#b2e4c0" opacity=".85"/>
+<path d="M180 307L169 209 180 190 191 209Z" fill="#438268"/>
+<path d="M53 180L151 169 170 180 151 191Z M307 180L209 191 190 180 209 169Z" fill="#69a889" opacity=".55"/>
+<g fill="#fbbf24"><circle cx="67" cy="108" r="2"/><circle cx="286" cy="90" r="2.5"/><circle cx="300" cy="233" r="2"/><circle cx="96" cy="264" r="2.5"/></g>
+<g transform="translate(57 106)">
+<path d="M18 104 Q42 116 64 94 Q78 81 91 59 L102 53 111 37 120 48 131 32 138 46 149 29 155 43 168 31 176 42 188 35 196 45 209 44 221 55 235 61 238 75 224 81 209 79 192 84 Q171 98 149 105 Q117 114 91 108 Q52 137 25 116 Q17 111 18 104Z" fill="url(#lizard)" stroke="#a7f3d0" stroke-width="1.5"/>
+<path d="M79 89 Q101 57 132 51 Q163 40 191 53 L202 76 Q166 99 136 101 Q103 107 79 89Z" fill="url(#scales)"/>
+<path d="M134 88 Q121 98 125 111 L112 121 127 120 139 113 144 99 M190 73 L182 94 193 103 204 104 197 97 197 82" fill="#60ae83" stroke="#b1ebc9" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="218" cy="61" r="4.5" fill="#fbbf24"/><circle cx="219" cy="61" r="2.2" fill="#15271d"/>
+<path d="M225 74l12-2M206 68q-7 8-3 14" stroke="#31634b" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g>
+<g fill="#c9e4d4" font-family="system-ui" font-size="10" text-anchor="middle" letter-spacing="2"><text x="180" y="27">N</text><text x="180" y="346">S</text></g>
+</svg>
+<div class="route"><b>Colombia</b><span class="line"></span><b>Perú</b></div>
+</div>
+</section>
+<section class="chapter" id="cap1" aria-labelledby="title1">
+<div class="section-kicker">I · Risas y dulces</div>
+<h2 id="title1">El frasco de dulces compartidos</h2>
+<p class="intro">Hay gestos pequeños que se quedan cerquita del corazón. Desde que compartiste aquellos dulces en el juego donde nos conocimos, supe que eras alguien especial. Toca cada dulce para leer una nota.</p>
+<div class="candies">
+<button class="candy" aria-expanded="false" aria-controls="note1">
+<svg viewBox="0 0 100 75" aria-hidden="true"><defs><linearGradient id="sweet1" x2="1" y2="1"><stop stop-color="#fcd59a"/><stop offset="1" stop-color="#d98b38"/></linearGradient></defs><path d="M28 35L10 22 7 48 29 43 M72 35L90 22 93 48 71 43" fill="#e9aa52" stroke="#f9d699" stroke-width="1.5"/><rect x="26" y="21" width="48" height="36" rx="15" fill="url(#sweet1)"/><path d="M39 23l-7 28M53 22L44 56M66 25L57 55" stroke="#fff0c1" stroke-width="5" opacity=".7"/></svg>
+<span><strong>Tu risa</strong><small>Nota 01</small></span><span class="plus" aria-hidden="true">+</span>
+<span class="note" id="note1" hidden>Me encanta lo mucho que te ríes y lo divertida que eres. Tu risa tiene esa forma bonita de quedarse conmigo incluso después de despedirnos.</span>
+</button>
+<button class="candy" aria-expanded="false" aria-controls="note2">
+<svg viewBox="0 0 100 75" aria-hidden="true"><path d="M31 37L11 23 8 50 32 45 M69 37L89 23 92 50 68 45" fill="#63ba91" stroke="#a7f3d0" stroke-width="1.5"/><rect x="27" y="21" width="46" height="37" rx="17" fill="#74d5a3"/><path d="M50 48C32 37 43 28 50 35C57 28 68 37 50 48Z" fill="#d6ffe1"/><path d="M35 29q12-7 24-2" fill="none" stroke="#d6ffe1" stroke-width="2" stroke-linecap="round"/></svg>
+<span><strong>Tu empatía</strong><small>Nota 02</small></span><span class="plus" aria-hidden="true">+</span>
+<span class="note" id="note2" hidden>Cuando compartiste los dulces en aquel juego, me mostraste tu empatía. Fue un gesto sencillo y muy tuyo que recuerdo con mucho cariño.</span>
+</button>
+<button class="candy" aria-expanded="false" aria-controls="note3">
+<svg viewBox="0 0 100 75" aria-hidden="true"><path d="M30 36L9 25 10 49 31 44 M70 36L91 25 90 49 69 44" fill="#a29ada" stroke="#d8d1ff" stroke-width="1.5"/><ellipse cx="50" cy="38" rx="24" ry="19" fill="#b5a4ec"/><path d="M31 41Q40 17 65 27M39 52Q51 30 71 35" stroke="#ede5ff" stroke-width="5" fill="none" opacity=".8"/></svg>
+<span><strong>Tu paciencia</strong><small>Nota 03</small></span><span class="plus" aria-hidden="true">+</span>
+<span class="note" id="note3" hidden>Gracias por tu enorme paciencia para enseñarme a jugar. Entre intentos y risas, me hiciste sentir acompañado incluso cuando me costaba.</span>
+</button>
+</div>
+</section>
+<section class="chapter" id="cap2" aria-labelledby="title2">
+<div class="section-kicker">II · Modo elfos</div>
+<h2 id="title2">Crónica de elfos</h2>
+<p class="intro">Desliza la luz sobre el pergamino para iluminar este recuerdo.</p>
+<div class="parchment" id="parchment">
+<div class="parchment-content">
+<svg viewBox="0 0 80 66" fill="none" aria-hidden="true"><path d="M40 57Q16 43 8 9Q36 16 40 43Q44 16 72 9Q64 43 40 57Z" fill="#e7b96a" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/><path d="M40 57L14 16M40 57L66 16M28 35L17 30M52 35L63 30" stroke="currentColor" stroke-width="1.5"/><circle cx="40" cy="12" r="3" fill="currentColor"/></svg>
+<div class="memory"><h3>Cuando fuimos elfos</h3>
+<p>Qué bonito fue ser elfos contigo. Entre risas y aventuras, todo se sintió ligero y cercano. Me encantó compartir esa pequeña historia contigo, Cristi.</p></div>
+<button class="reveal" id="revealLight" aria-pressed="false">Iluminar recuerdo</button>
+</div>
+</div>
+</section>
+<section class="chapter" id="cap3" aria-labelledby="title3">
+<div class="section-kicker">III · Stream en sleep call</div>
+<h2 id="title3">Una ventana a la noche</h2>
+<p class="intro">Hay una calma especial en esas llamadas que se alargan hasta dormir.</p>
+<div class="stream glass" id="stream">
+<div class="screen">
+<svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="410" cy="57" r="25" fill="#fefce8" opacity=".87"/>
+<path d="M421 34a25 25 0 0 1-20 43 25 25 0 0 0 20-43Z" fill="#64689c"/>
+<g fill="#e0e7ff" opacity=".8"><circle cx="74" cy="47" r="1.5"/><circle cx="150" cy="75" r="2"/><circle cx="241" cy="35" r="1.3"/><circle cx="321" cy="68" r="1.5"/><circle cx="503" cy="38" r="1.5"/><circle cx="546" cy="83" r="1.5"/></g>
+<path d="M0 150L75 91 132 130 213 73 310 146 380 104 470 143 540 95 600 134V240H0Z" fill="#414775"/>
+<path d="M0 169L64 130 143 166 230 112 319 168 395 127 485 166 555 120 600 148V240H0Z" fill="#292f53"/>
+<path d="M0 190L95 157 180 185 280 151 367 183 480 149 600 178V240H0Z" fill="#1b2240"/>
+<path d="M0 212Q140 181 290 205T600 195V240H0Z" fill="#141b32"/>
+<path d="M330 218h110M350 225h66M365 211h55" stroke="#b0b5ec" opacity=".35" stroke-linecap="round"/>
+</svg>
+<span class="live" id="live">● LIVE (mute)</span>
+</div>
+<h3 id="streamTitle">Tú durmiendo · Iguana jugando bajito</h3>
+<p>Me gustan nuestras llamadas para dormir. A veces te quedas dormida mientras te transmito lo que juego. Me da ternura pensar que, aun desde tan lejos, podemos compartir una noche tranquila.</p>
+<div class="switchrow"><span id="switchLabel">Bajar volumen de la partida</span><button class="switch" id="quietSwitch" role="switch" aria-checked="false" aria-labelledby="switchLabel"><i></i></button></div>
+</div>
+</section>
+<section class="chapter" id="cap4" aria-labelledby="title4">
+<div class="section-kicker">IV · Año Nuevo</div>
+<h2 id="title4">Un deseo para ti</h2>
+<p class="intro">Un último mensaje, con todo mi cariño.</p>
+<div class="letter glass">
+<div class="seal" aria-hidden="true"><svg viewBox="0 0 64 42" fill="none"><path d="M5 30 Q14 36 23 25 L30 15 42 14 49 8 58 13 60 20 52 23 44 24 34 30 21 32 Q12 41 5 30Z" fill="#d4f5d4"/><path d="M28 18l3-7 3 5 4-8 3 6 4-6 3 3M31 27l-4 9 8 1M45 23l-3 8 8 2" stroke="#d4f5d4" stroke-width="2" stroke-linecap="round"/><circle cx="53" cy="15" r="1.7" fill="#23533e"/></svg></div>
+<h3>Sobre de Iguana</h3>
+<button class="reveal" id="openLetter" aria-expanded="false" aria-controls="wishPanel">Abrir el sobre</button>
+<div id="wishPanel" hidden>
+<p class="wish" id="wishText">Cristi, eres una gran persona y me alegra mucho haberte encontrado. Deseo de corazón que te vaya increíble en el Año Nuevo, que tengas motivos para reír, sueños que te ilusionen y noches llenas de paz. Gracias por dejarme compartir tantos momentos bonitos contigo. ¡Feliz Año Nuevo! Con cariño, Iguana.</p>
+<button class="copy" id="copyWish">Copiar deseo</button>
+<div class="status" id="copyStatus" role="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<footer><span>Con cariño, <b>Iguana</b></span><a href="#inicio">Volver a la portada ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const music=$('nightMusic'),soundToggle=$('soundToggle');
+let wantsMusic=false,playRequest=0,noticeTimer=0;
+music.volume=0.35;
+function showSoundState(playing){
+  soundToggle.setAttribute('aria-pressed',String(playing));
+  soundToggle.setAttribute('aria-label',playing?'Silenciar música':'Activar música');
+  $('soundLabel').textContent=playing?'Música encendida':'Música apagada';
+}
+function soundNotice(message){
+  $('audioStatus').textContent=message;
+  $('audioStatus').hidden=false;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>$('audioStatus').hidden=true,4500);
+}
+function setMusic(enabled){
+  wantsMusic=enabled;
+  const request=++playRequest;
+  if(!enabled){
+    music.pause();
+    showSoundState(false);
+    return;
+  }
+  $('audioStatus').hidden=true;
+  const playback=music.play();
+  if(playback!==undefined)playback.then(()=>{
+    if(request===playRequest && wantsMusic)showSoundState(true);
+  }).catch(()=>{
+    if(request!==playRequest)return;
+    wantsMusic=false;
+    showSoundState(false);
+    soundNotice('No se pudo reproducir la música. Puedes volver a intentarlo.');
+  });
+}
+soundToggle.addEventListener('click',()=>setMusic(!wantsMusic));
+music.addEventListener('playing',()=>{if(wantsMusic)showSoundState(true);});
+music.addEventListener('error',()=>{
+  if(!wantsMusic)return;
+  wantsMusic=false;
+  ++playRequest;
+  showSoundState(false);
+  soundNotice('No se encontró el audio. Revisa la carpeta de música.');
+});
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+const canvas=$('sparks'),ctx=canvas.getContext('2d');
+let width=0,height=0,particles=[],frame=0,until=0;
+function resizeCanvas(){
+  width=window.innerWidth;height=window.innerHeight;
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=width*dpr;canvas.height=height*dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function animate(now){
+  ctx.clearRect(0,0,width,height);
+  if(reduced.matches || now>until){particles=[];frame=0;return;}
+  for(const p of particles){
+    p.x+=p.vx;p.y+=p.vy;p.phase+=.025;
+    const alpha=Math.max(0,Math.min(1,(until-now)/1300))*(.35+.3*Math.sin(p.phase));
+    ctx.beginPath();ctx.fillStyle='rgba(251,212,105,'+alpha+')';
+    ctx.shadowColor='#fbbf24';ctx.shadowBlur=9;
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    if(p.y<0)p.y=height;
+    if(p.x<0)p.x=width;if(p.x>width)p.x=0;
+  }
+  ctx.shadowBlur=0;frame=requestAnimationFrame(animate);
+}
+function ignite(){
+  if(reduced.matches || !ctx)return;
+  until=performance.now()+5200;
+  if(!particles.length)particles=Array.from({length:Math.min(32,Math.floor(width/18))},()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.32,vy:-.12-Math.random()*.28,phase:Math.random()*6.28,r:1+Math.random()*1.5}));
+  if(!frame)frame=requestAnimationFrame(animate);
+}
+if(ctx){resizeCanvas();window.addEventListener('resize',resizeCanvas,{passive:true});}
+$('start').addEventListener('click',()=>{
+  ignite();
+  if(!wantsMusic)setMusic(true);
+});
+document.querySelectorAll('.candy').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const open=button.getAttribute('aria-expanded')==='true';
+    button.setAttribute('aria-expanded',String(!open));
+    $(button.getAttribute('aria-controls')).hidden=open;
+    button.querySelector('.plus').textContent=open?'+':'−';
+  });
+});
+const parchment=$('parchment');
+function moveLight(e){
+  const rect=parchment.getBoundingClientRect();
+  parchment.style.setProperty('--x',(e.clientX-rect.left)+'px');
+  parchment.style.setProperty('--y',(e.clientY-rect.top)+'px');
+}
+parchment.addEventListener('pointermove',moveLight,{passive:true});
+parchment.addEventListener('pointerdown',moveLight,{passive:true});
+$('revealLight').addEventListener('click',()=>{
+  const lit=parchment.classList.toggle('lit');
+  $('revealLight').setAttribute('aria-pressed',String(lit));
+  $('revealLight').textContent=lit?'Volver a la penumbra':'Iluminar recuerdo';
+});
+$('quietSwitch').addEventListener('click',()=>{
+  const quiet=$('quietSwitch').getAttribute('aria-checked')!=='true';
+  $('quietSwitch').setAttribute('aria-checked',String(quiet));
+  $('stream').classList.toggle('quiet',quiet);
+  $('live').textContent=quiet?'● LIVE (mute) · noche tranquila':'● LIVE (mute)';
+  $('streamTitle').textContent=quiet?'Tú durmiendo · Iguana jugando muy bajito':'Tú durmiendo · Iguana jugando bajito';
+});
+$('openLetter').addEventListener('click',()=>{
+  const open=$('openLetter').getAttribute('aria-expanded')!=='true';
+  $('openLetter').setAttribute('aria-expanded',String(open));
+  $('wishPanel').hidden=!open;
+  $('openLetter').textContent=open?'Cerrar el sobre':'Abrir el sobre';
+  if(open)ignite();
+});
+$('copyWish').addEventListener('click',async()=>{
+  const wish=$('wishText').textContent;
+  let copied=false;
+  try{if(navigator.clipboard){await navigator.clipboard.writeText(wish);copied=true;}}catch(e){}
+  if(!copied){
+    const field=document.createElement('textarea');
+    field.value=wish;field.style.position='fixed';field.style.opacity='0';
+    document.body.appendChild(field);field.select();
+    try{copied=document.execCommand('copy');}catch(e){}
+    field.remove();$('copyWish').focus();
+  }
+  $('copyStatus').textContent=copied?'Deseo copiado.':'No se pudo copiar. Puedes seleccionar el deseo y copiarlo.';
+});
+const sections=['cap1','cap2','cap3','cap4'].map($);
+const links=[...document.querySelectorAll('.navlinks a')];
+const colors=[[[52,211,153],[251,191,36]],[[74,192,128],[251,191,36]],[[129,140,248],[165,158,230]],[[158,165,250],[254,252,232]]];
+function mix(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t));}
+let queued=false;
+function update(){
+  queued=false;
+  const y=window.scrollY;
+  const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
+  document.documentElement.style.setProperty('--progress',Math.min(1,Math.max(0,y/max)));
+  const marker=y+window.innerHeight*.37;
+  let idx=0;
+  sections.forEach((s,i)=>{if(s.offsetTop<=marker)idx=i;});
+  const top=sections[idx].offsetTop;
+  const next=idx<3?sections[idx+1].offsetTop:top+window.innerHeight;
+  const t=Math.max(0,Math.min(1,(marker-top)/Math.max(1,next-top)));
+  const a=colors[idx],b=colors[Math.min(3,idx+1)];
+  document.documentElement.style.setProperty('--accent',mix(a[0],b[0],t).join(','));
+  document.documentElement.style.setProperty('--warm',mix(a[1],b[1],t).join(','));
+  links.forEach((l,i)=>{if(i===idx && y>sections[0].offsetTop-window.innerHeight*.55)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current');});
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+update();
+</script>
+</body>
+</html>
